@@ -271,6 +271,10 @@ python do_dct_to_dts () {
         ker_dts_macro_file_write.write_text(re.sub("CMP0_STATUS .*", "CMP0_STATUS \"disabled\"", ker_dts_macro_file_write.read_text()))
     if bb.utils.contains('DISTRO_FEATURES', 'apss-ethosu', True, False, d):
         ker_dts_macro_file_write.write_text(re.sub("ETHOSU_NPU_STATUS .*", "ETHOSU_NPU_STATUS \"okay\"", ker_dts_macro_file_write.read_text()))
+        ker_dts_macro_file_write.write_text(re.sub("ETHOSU_NPU_ENABLED .*", "ETHOSU_NPU_ENABLED 1", ker_dts_macro_file_write.read_text()))
+    else:
+        ker_dts_macro_file_write.write_text(re.sub("ETHOSU_NPU_STATUS .*", "ETHOSU_NPU_STATUS \"disabled\"", ker_dts_macro_file_write.read_text()))
+        ker_dts_macro_file_write.write_text(re.sub("ETHOSU_NPU_ENABLED .*", "ETHOSU_NPU_ENABLED 0", ker_dts_macro_file_write.read_text()))
     if bb.utils.contains('DISTRO_FEATURES', 'apss-cpufreq', True, False, d):
         ker_dts_macro_file_write.write_text(re.sub("CPUFREQ_STATUS .*", "CPUFREQ_STATUS \"okay\"", ker_dts_macro_file_write.read_text()))
     if bb.utils.contains('DISTRO_FEATURES', 'apss-pm', True, False, d):
